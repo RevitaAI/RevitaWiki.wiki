@@ -1,5 +1,3 @@
-
-
 # FEATURE HIERARCHY for FINNISH: for exercise feedback
 
 Legend: Examples in parentheses: two forms that differ in this feature:
