@@ -1,6 +1,6 @@
 * Revita-Wiki
 
 - Deep (graduated) Feedback Hierarchies
-  - [[../Deep-Feedback---FIN][Finnish]]
-  - [[../Deep-Feedback-RUS][Russian]]
-  - [[../Deep-Feedback:-ITA][Italian]]
+  - [[./Deep-Feedback---FIN][Finnish]]
+  - [[./Deep-Feedback-RUS][Russian]]
+  - [[./Deep-Feedback:-ITA][Italian]]
