@@ -121,14 +121,15 @@ because we have morphological ambiguity
 
 [All Verb inflections can be seen HERE in Wiktionary:](https://fi.wiktionary.org/wiki/Liite:Verbitaivutus/suomi/tehd%C3%A4)
 
-- Level 1: artificial "magical feature" = "VERB_FORM" : 
+- Level 1: artificial "magical" feature = `VERB_FORM` : 
   - if answer wrong on VERB_FORM, feedback only level 1: 
     - feedback (specific) = "you used X, please use Y"
     - (skip Retry 1 of Second dimension, go straight to specific feedback)
 
-  | feature           | feedback            | wrapper                | chunker                         | 1-token   |
+  | feature           | feedback            | analyzer               | chunker                         | 1-token   |
   | ----------------- | ------------------- | ---------------------- | ------------------------------- | --------- |
   | VERB_FORM         | 🟊🟊🟊 "Kind of verb"  |                        |                                 |           |
+  | ----------------- | ------------------- | ---------------------- | ------------------------------- | --------- |
   | (non-finite)      | Infinitive          | INF_FORM=*             | --                              | sanoa     |
   | (finite)          | Indicative          | MOOD=Ind   + VOICE=Act | MOOD:Indicative + Voice:Active  | sanon     |
   | (finite)          | Conditional         | MOOD=Cond  + VOICE=Act | MOOD:Conditional + Voice:Active | sanoisin  |
@@ -137,7 +138,7 @@ because we have morphological ambiguity
   | (non-finite)      | Participle          | PARTICIPLE_FORM=*      | --                              | sanova    |
   | ???               | Impersonal          | PERSON=4 + VOICE=pss   | Voice:Passive                   | sanotaan  |
    
-  - VERB_FORM = Infinitive
+  - if `VERB_FORM = Infinitive`
     - Level 2:
       
       | feature  | Feedback                    | wrapper                | 1-token        |
@@ -149,7 +150,7 @@ because we have morphological ambiguity
       |          | (Der/)Minen-Infinitive (IV) | INF_FORM=Inf-Minen     | sanominen      |
       |          | (Der/)5th-Invinitive (V)    | INF_FORM=Inf-Maisilla  | sanomaisillaan |
       
-      - INF_TYPE = Infinitive 1(A): **Wrapper: INF_FORM = Inf-A**
+      - if `INF_TYPE = Infinitive 1(A)` : **Wrapper: INF_FORM = Inf-A**
           - Level 3:
 
             | feature | feedback             | wrapper    | 1-token     |
@@ -158,7 +159,7 @@ because we have morphological ambiguity
             |         | Short (Lative)       | CASE=lat   | sanoa       |
             |         | Long (Translative)   | CASE=tra   | sanoakseen  |
 
-      - INF_TYPE = Infinitive 2(E): **Wrapper: INF_FORM = Inf-E**
+      - if `INF_TYPE = Infinitive 2(E)` : **Wrapper: INF_FORM = Inf-E**
           - Level 3:
 
             | feature   | feedback        | wrapper           | 1-token     |            |
@@ -171,7 +172,7 @@ because we have morphological ambiguity
             |           | inessive        | CASE=ine          | sanoessa    | tehdessä   |
             |           | instructive     | CASE=ins          | sanoen      | tehden     |
 
-          - CASE = Inessive:
+          - if `CASE = Inessive`:
             - Level 4:
   
               | feature  | feedback                   | wrapper       | 1-token                |
@@ -184,7 +185,7 @@ because we have morphological ambiguity
               |          | 2nd-plural possessive      | POSSES=PxPl2  | tehdessänne            |
               |          | 3rd person possessive      | POSSES=PxPl3  | tehdessään tehdessänsä |
 
-      - INF_TYPE = Infinitive 3(Ma): **Wrapper: INF_FORM = Inf-Ma**
+      - if `INF_TYPE = Infinitive 3(Ma)` : **Wrapper: INF_FORM = Inf-Ma**
           - Level 3:
 
             | feature   | feedback      | wrapper        | 1-token      |              |
@@ -197,7 +198,7 @@ because we have morphological ambiguity
             |           | abessive      | CASE=abe       | sanomatta    | tekemättä    |
             |           | instructive   | CASE=ins       | sanoman      | tekemän      |
 
-      - INF_TYPE = Infinitive 4(Der/Minen): **Wrapper: INF_FORM = Inf-Minen**
+      - if `INF_TYPE = Infinitive 4(Der/Minen)` : **Wrapper: INF_FORM = Inf-Minen**
           - Level 3: (**Continue as NOUN inflection**)
 
             | feature    | feedback       | wrapper        | 1-token         |
@@ -232,7 +233,7 @@ because we have morphological ambiguity
             |          | 2nd-plural possessive      | POSSES=PxPl2  | sanomisenne  |
             |          | 3rd person possessive      | POSSES=PxPl3  | sanomisensa  |
 
-      - INF_TYPE = Infinitive 5(Der/Maisilla): **Wrapper: INF_FORM = Inf-Maisilla**
+      - if `INF_TYPE = Infinitive 5(Der/Maisilla)` : **Wrapper: INF_FORM = Inf-Maisilla**
           - Level 3: (**Continue as NOUN inflection**)
 
             | feature | feedback                  | wrapper         | 1-token          |
@@ -247,8 +248,8 @@ because we have morphological ambiguity
 
       - **!!! BUG to fix: wrapper does not recognize this infinitive:** fix **Der/maisilla** to be value of INF_FORM (now = UNKNOWN)**
 
-  - VERB_FORM = Indicative
-    - Level 2:          (note (?) : past = imperfect)
+  - if `VERB_FORM = Indicative`
+    - Level 2:          (note (?) : past = Imperfect)
 
       | feature  | feedback           | wrapper   | chunker              | 1-token       | multi-token       |                  |
       | -------  | ------------------ | --------- | -------------------- | ------------- | ----------------- | ---------------- |
@@ -275,7 +276,7 @@ because we have morphological ambiguity
       |         | 2nd person     | PERSON=2      | sanot     | teet     |
       |         | 3rd person     | PERSON=3      | sanoo     | tekee    |
 
-  - VERB_FORM = Conditional mood
+  - if `VERB_FORM = Conditional mood`
     - Level 2:
 
       | feature  | feedback           | wrapper       | chunker            | 1-token          | multi-token       |
@@ -302,7 +303,7 @@ because we have morphological ambiguity
       |           | 2nd person      | PERSON=2     | sanoisit      | tekisit     |
       |           | 3rd person      | PERSON=3     | sanoisi       | tekisi      |
 
-  - VERB_FORM =  Potential mood
+  - if `VERB_FORM =  Potential mood`
     - Level 2:
 
       | feature   | feedback           | wrapper    | chunker            | 1-token          | multi-token       |                  |
@@ -328,7 +329,7 @@ because we have morphological ambiguity
       |         | 2nd person      | PERSON=2   | sanonet     | tehnet      |
       |         | 3rd person      | PERSON=3   | sanonee     | tehnee      |
 
-  - VERB_FORM =  Imperative mood
+  - if `VERB_FORM =  Imperative mood`
     - Level 2:
 
       | feature   | feedback           | wrapper   | chunker            | 1-token     | multi-token         |
@@ -354,7 +355,7 @@ because we have morphological ambiguity
       |         | 2nd person    | PERSON=2    | sanokaa       |
       |         | 3rd person    | PERSON=3    | sanokoot      |
 
-  - VERB_FORM =  Participle
+  - if `VERB_FORM =  Participle`
     - **Easy exercise**: PARTICIPLE base was given, so we know it's a participle, behaves like ADJECTIVE, except for DEGREE/COMPAR feature
       - Level 2:
 
@@ -424,9 +425,9 @@ because we have morphological ambiguity
         |         | 3rd person possessive     | POSSES=PxSg3    | sanomissaan    |
         |         | 3rd person possessive     | POSSES=PxPl3    | sanomissaan    |
 
-  - VERB_FORM = **Passive-impersonal** wrapper: VOICE=pss + Person = 4
+  - if `VERB_FORM = Passive-impersonal` : wrapper: VOICE=pss + Person = 4
     - Level 2:
-      - **(FIXED) Wrapper bug: Pe4 unknown ⇒ `Person = Impersonal`** 
+      - **(FIXED)** Wrapper bug: Pe4 unknown ⇒ `Person = Impersonal`
 
       | feature | feedback         | wrapper       | chunker             | 1-token         | multi-token         | notes                  |
       | ------- | ---------------- | ------------- | ------------------- | --------------- | ------------------- | ---------------------- |
@@ -469,7 +470,7 @@ because we have morphological ambiguity
 
   - Notes:
     - When LEMMA has multiple readings with different PRON_CLASS: **this not an ambiguity**:
-      - all other tags will be identical
+      - all other morphological tags will be identical
       - e.g.: Relative class is **always also either Indefinite or Interrogative**
     - *possessive suffix*: only with Recipr and Refl
       - *Reciprocal* must have possessive suffix
@@ -512,8 +513,10 @@ because we have morphological ambiguity
 
 ...
 
+
 ## NUMERAL
 ...
+
 
 ## TODO
 
@@ -526,7 +529,7 @@ because we have morphological ambiguity
    - **verb NEGATION**: `en tee`, `en tehnyt`, ...
    - **perfect tense**: `olen tehnyt`, ... -- **now all perfect forms are missing**
 
-## NOTES:
+## NOTES / PROBLEMS
 
 - Problem 1: (WORKS!)
    - correct surface: surface ambiguity: "pitää":
@@ -548,5 +551,7 @@ because we have morphological ambiguity
 
 ____________________________________________________________________________
 
-| **Impersonal-passive+indicative**  | VOICE=pss + MOOD=indicative                      |
-| **Impersonal-passive+conditional** | VOICE=pss + MOOD=conditional                     |
+  | feature values                     | analyzer                     | chunker                | 1-token        |
+  | --------------------------------   | -------------------          | ---------------------- | -------------- |
+  | **Impersonal-passive+indicative**  | VOICE=pss + MOOD=indicative  |                        |                |
+  | **Impersonal-passive+conditional** | VOICE=pss + MOOD=conditional |                        |                |
