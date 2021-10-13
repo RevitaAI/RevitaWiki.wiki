@@ -93,7 +93,7 @@
     - *In future*: VOICE: **BINARY:** reflexive/passive : строить ⇒  строил / строился
     - NOTE: morphological forms are only past/non-past, but Crosslator analyzer returns three values for TENSE feature: past, present, future
 
-    | feature | analyzer                   | wrapper | chunker | 1-token              | multi        |
+    | feature | analyzer                   | wrapper | chunker | 1-token              | multi-token  |
     | ------- | -------------------------- | ------- | ------- | -------------------- | ------------ |
     | TENSE   |                            |         |         |                      |              |
     |         | TENSE=Fut  (ASPECT=Perf)   | Future  |         | сделаю               |              |
@@ -101,16 +101,31 @@
     |         | TENSE=Prеs (ASPECT=Imperf) | Present |         | делаю, беру          |              |
     |         | TENSE=Past                 | Past    |         | сделал, делал, брал  |              |
 
-    - Level 3: **only if** `TENSE=Past`
 
-    | feature | analyzer   | wrapper                | 1-token          |
-    | ------- | ---------- | ---------------------- | ---------------- |
-    | GENDER  |            | **only if TENSE=Past** |                  |
-    |         | GENDER=M   | masculine              | брал             |
-    |         | GENDER=F   | feminine               | брала            |
-    |         | GENDER=N   | neuter                 | брало            |
+    - Level 3: **only if** `TENSE=Past & NUMBER=singular`
 
-    - Level 4:
+    | feature | analyzer   | wrapper                     | 1-token          |
+    | ------- | ---------- | --------------------------- | ---------------- |
+    | NUMBER  |            | 🟊🟊🟊 BINARY                  |                  |
+    |         | NUMBER=Sg  | singular                    | брал             |
+    |         | NUMBER=Pl  | plural                      | брали            |
+    | ------- | ---------- | --------------------------- | ---------------- |
+    | GENDER  |            |                             |                  |
+    |         | GENDER=M   | masculine                   | брал             |
+    |         | GENDER=F   | feminine                    | брала            |
+    |         | GENDER=N   | neuter                      | брало            |
+
+
+    - Level 3: **only if** `TENSE=Past & NUMBER=plural`
+
+    | feature | analyzer   | wrapper                     | 1-token          |
+    | ------- | ---------- | --------------------------- | ---------------- |
+    | NUMBER  |            | 🟊🟊🟊 BINARY                  |                  |
+    |         | NUMBER=Sg  | singular                    | брал             |
+    |         | NUMBER=Pl  | plural                      | брали            |
+
+
+    - Level 3: **only if** `TENSE = {Present | Future}`
 
     | feature | analyzer   | wrapper                | 1-token          |
     | ------- | ---------- | ---------------------- | ---------------- |
