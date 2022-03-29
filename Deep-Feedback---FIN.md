@@ -50,25 +50,25 @@ because we have morphological ambiguity
 
 - Level 1:
 
-  | feature    | feedback       | wrapper      | 1-token    |
-  | ---------  | -------------- | ------------ | ---------- |
-  | **NUMBER** | 🟊🟊🟊 (BINARY)   |              |            |
-  |            | singular       | NUMBER=sg    | talo       |
-  |            | plural         | NUMBER=pl    | talot      |
-  | **CASE**   |                |              |            |
-  |            | nominative     | CASE=nom     | talo       |
-  |            | genitive       | CASE=gen     | talon      |
-  |            | partitive      | CASE=par     | taloa      |
-  |            | inessive       | CASE=ine     | talossa    |
-  |            | adessive       | CASE=ade     | talolla    |
-  |            | illative       | CASE=ill     | taloon     |
-  |            | allative       | CASE=all     | talolle    |
-  |            | elative        | CASE=ela     | talosta    |
-  |            | ablative       | CASE=abl     | talolta    |
-  |            | abessive       | CASE=abe     | talotta    |
-  |            | translative    | CASE=tra     | taloksi    |
-  |            | essive         | CASE=ess     | talona     |
-  |            | commitative    | CASE=com     | taloineen  |
+  | feature    | feedback      | wrapper    | 1-token   |
+  | ---------  | ------------- | ---------- | --------- |
+  | **NUMBER** | 🟊🟊🟊 (BINARY)  |            |           |
+  |            | singular      | NUMBER=sg  | talo      |
+  |            | plural        | NUMBER=pl  | talot     |
+  | **CASE**   |               |            |           |
+  |            | nominative    | CASE=nom   | talo      |
+  |            | genitive      | CASE=gen   | talon     |
+  |            | partitive     | CASE=par   | taloa     |
+  |            | inessive      | CASE=ine   | talossa   |
+  |            | adessive      | CASE=ade   | talolla   |
+  |            | illative      | CASE=ill   | taloon    |
+  |            | allative      | CASE=all   | talolle   |
+  |            | elative       | CASE=ela   | talosta   |
+  |            | ablative      | CASE=abl   | talolta   |
+  |            | abessive      | CASE=abe   | talotta   |
+  |            | translative   | CASE=tra   | taloksi   |
+  |            | essive        | CASE=ess   | talona    |
+  |            | comitative    | CASE=com   | taloineen |
 
 - Level 2:
 
@@ -114,7 +114,7 @@ because we have morphological ambiguity
   |            | abessive       | CASE=abe     | isotta      |
   |            | translative    | CASE=tra     | isoksi      |
   |            | essive         | CASE=ess     | isona       |
-  |            | commitative    | CASE=com     | isoineen    |
+  |            | comitative     | CASE=com     | isoineen    |
 
 
 ## Verb
@@ -136,7 +136,7 @@ because we have morphological ambiguity
   | (finite)          | Potential           | MOOD=Pot   + VOICE=Act | MOOD:Potential + Voice:Active   | sanonee   |
   | (finite)          | Imperative          | MOOD=Imprt + VOICE=Act | MOOD:Imperative + Voice:Active  | sano      |
   | (non-finite)      | Participle          | PARTICIPLE_FORM=*      | --                              | sanova    |
-  | ???               | Impersonal          | PERSON=4 + VOICE=pss   | Voice:Passive                   | sanotaan  |
+  | (non-finite???)   | Impersonal          | PERSON=4 + VOICE=pss   | Voice:Passive                   | sanotaan  |
    
   - if `VERB_FORM = Infinitive`
     - Level 2:
@@ -378,40 +378,41 @@ because we have morphological ambiguity
         |            | translative  | CASE=tra    | sanottavaksi    |
         |            | essive       | CASE=ess    | sanottavana     |
 
-    - **Hard exercise**: VERB base was given, behaves **first** like a verb, then like ADJECTIVE, except for DEGREE/COMPAR feature
+    - **Hard exercise**: VERB base was given as hint, behaves **first** like a verb, then like ADJECTIVE, except has no DEGREE/COMPAR feature
       - **TODO: include AGENTIVE participle** (may need to refactor **VOICE** x **TENSE** into 4 explicit forms + AGENTIVE )
       - Level 2:
 
-        | feature   | feedback        | wrapper                  | 1-token     |
-        | -------   | --------------- | ------------------------ | ----------- |
-        | **VOICE** | 🟊🟊🟊 (BINARY)    |                          |             |
-        |           | Active          | VOICE=Act                | sanova      |
-        |           | Passive         | VOICE=Pss                | sanottava   |
-        | -------   | --------------- | ------------------------ | ----------- |
-        | **TENSE** | 🟊🟊🟊 (BINARY)    |                          |             |
-        |           | Present         | PARTICIPLE_FORM=PrsPrc   | sanova      |
-        |           | Past            | PARTICIPLE_FORM=PrfPrc   | sanonut     |
+        | feature   | feedback        | wrapper                 | analyzer | 1-token     |
+        | -------   | --------------- | ---------------         | -------- | ----------- |
+        | **VOICE** | 🟊🟊🟊 (BINARY)    |                         |          |             |
+        |           | Active          | VOICE=Active            | Act      | sanova      |
+        |           | Passive         | VOICE=Passive           | Pss      | sanottava   |
+        | -------   | --------------- |                         | -------- | ----------- |
+        | **TENSE** | 🟊🟊🟊 (BINARY)    |                         |          |             |
+        |           | Present         | PARTICIPLE_FORM=Present | PrsPrc   | sanova      |
+        |           | Past            | PARTICIPLE_FORM=Perfect | PrfPrc   | sanonut     |
 
       - Level 3: **NOTE: this Level is identical to Easy Participle Level 1**
 
-        | feature    | feedback        | wrapper       | 1-token         |
-        | -------    | --------------- | ------------- | --------------- |
-        | **NUMBER** | 🟊🟊🟊 (BINARY)    |               |                 |
-        |            | singular        | NUMBER=sg     | sanottava       |
-        |            | plural          | NUMBER=pl     | sanottavat      |
-        | **CASE**   |                 |               |                 |
-        |            | nominative      | CASE=nom      | sanottava       |
-        |            | genitive        | CASE=gen      | sanottavan      |
-        |            | partitivep      | CASE=par      | sanottavaa      |
-        |            | inessive        | CASE=ine      | sanottavassa    |
-        |            | adessive        | CASE=ade      | sanottavalla    |
-        |            | illative        | CASE=ill      | sanottavaon     |
-        |            | allative        | CASE=all      | sanottavalle    |
-        |            | elative         | CASE=ela      | sanottavasta    |
-        |            | ablative        | CASE=abl      | sanottavalta    |
-        |            | abessive        | CASE=abe      | sanottavatta    |
-        |            | translative     | CASE=tra      | sanottavaksi    |
-        |            | essive          | CASE=ess      | sanottavana     |
+        | feature    | feedback      | wrapper          | analyzer | 1-token        |
+        | -------    | ------------- | ---------------  | -------- | -------------- |
+        | **NUMBER** | 🟊🟊🟊 (BINARY)  |                  |          |                |
+        |            | singular      | NUMBER=Singular  | sg       | sanottava      |
+        |            | plural        | NUMBER=Plural    | pl       | sanottavat     |
+        | **CASE**   |               |                  |          |                |
+        |            | nominative    | CASE=nominative  | nom      | sanottava      |
+        |            | genitive      | CASE=genitive    | gen      | sanottavan     |
+        |            | partitive     | CASE=partitive   | par      | sanottavaa     |
+        |            | inessive      | CASE=inessive    | ine      | sanottavassa   |
+        |            | adessive      | CASE=adessive    | ade      | sanottavalla   |
+        |            | illative      | CASE=illative    | ill      | sanottavaon    |
+        |            | allative      | CASE=allative    | all      | sanottavalle   |
+        |            | elative       | CASE=elative     | ela      | sanottavasta   |
+        |            | ablative      | CASE=ablative    | abl      | sanottavalta   |
+        |            | abessive      | CASE=abessive    | abe      | sanottavatta   |
+        |            | translative   | CASE=translative | tra      | sanottavaksi   |
+        |            | essive        | CASE=essive      | ess      | sanottavana    |
+        |            | comitative    | CASE=comitative  | com      | sanottavineen  |
 
       - Level 4:
 
